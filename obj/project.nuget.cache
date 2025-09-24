@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "tocHaC1EN7Q=",
+  "dgSpecHash": "OCco2MXp5us=",
   "success": true,
-  "projectFilePath": "C:\\xampp\\htdocs\\blazor\\BlazingPizzaSite\\BlazingPizzaSite.csproj",
+  "projectFilePath": "C:\\xampp\\htdocs\\blazor\\BlazingPizzaSite\\pizzaplace-blazor\\BlazingPizzaSite.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }

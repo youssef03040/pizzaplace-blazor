@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\xampp\\htdocs\\blazor\\BlazingPizzaSite\\BlazingPizzaSite.csproj",
+      "projectUniqueName": "C:\\xampp\\htdocs\\blazor\\BlazingPizzaSite\\pizzaplace-blazor\\BlazingPizzaSite.csproj",
       "projectName": "BlazingPizzaSite",
-      "projectPath": "C:\\xampp\\htdocs\\blazor\\BlazingPizzaSite\\BlazingPizzaSite.csproj",
+      "projectPath": "C:\\xampp\\htdocs\\blazor\\BlazingPizzaSite\\pizzaplace-blazor\\BlazingPizzaSite.csproj",
       "packagesPath": "C:\\Users\\youss\\.nuget\\packages\\",
-      "outputPath": "C:\\xampp\\htdocs\\blazor\\BlazingPizzaSite\\obj\\",
+      "outputPath": "C:\\xampp\\htdocs\\blazor\\BlazingPizzaSite\\pizzaplace-blazor\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
