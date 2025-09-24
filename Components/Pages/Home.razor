@@ -1,0 +1,100 @@
+﻿@page "/"
+
+<PageTitle>Blazing Pizza - De Lekkerste Pizza's van de Stad</PageTitle>
+
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="display-1 mb-4">🍕 Blazing Pizza</h1>
+        <p class="lead mb-4">Welkom bij de lekkerste pizzeria van de stad! Verse ingrediënten, authentieke recepten en snelle bezorging.</p>
+        <div class="hero-buttons">
+            <a href="/pizza-browser" class="btn btn-danger btn-lg me-3">
+                <i class="fas fa-pizza-slice"></i> Bekijk Menu
+            </a>
+            <a href="/about" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-info-circle"></i> Over Ons
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="feature-card text-center p-4">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-clock fa-3x text-danger"></i>
+                </div>
+                <h3>Snelle Bezorging</h3>
+                <p>Binnen 30 minuten bij je thuis, anders gratis!</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="feature-card text-center p-4">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-leaf fa-3x text-success"></i>
+                </div>
+                <h3>Verse Ingrediënten</h3>
+                <p>Alleen de beste en vers van de markt.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="feature-card text-center p-4">
+                <div class="feature-icon mb-3">
+                    <i class="fas fa-heart fa-3x text-info"></i>
+                </div>
+                <h3>Met Liefde Gemaakt</h3>
+                <p>Elke pizza wordt met passie en zorg bereid.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+        color: white;
+        padding: 100px 0;
+        text-align: center;
+        margin-bottom: 0;
+    }
+
+    .hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .hero-buttons {
+        margin-top: 2rem;
+    }
+
+    .feature-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+        height: 100%;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .feature-icon {
+        margin-bottom: 1rem;
+    }
+
+    .btn-danger {
+        background: #ff6b6b;
+        border: none;
+    }
+
+    .btn-danger:hover {
+        background: #ff5252;
+        transform: translateY(-2px);
+    }
+
+    .btn-outline-light:hover {
+        transform: translateY(-2px);
+    }
+</style>
