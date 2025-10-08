@@ -1,5 +1,4 @@
-﻿@using BlazingPizzaSite.Services
-@inject ICartService CartService
+﻿
 
 <div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
@@ -18,19 +17,14 @@
         </div>
 
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="pizza-browser">
+            <NavLink class="nav-link" href="menu">
                 <span class="bi bi-list-columns-nav-menu" aria-hidden="true"></span> Pizza Menu
             </NavLink>
         </div>
 
         <div class="nav-item px-3">
             <NavLink class="nav-link" href="cart">
-                <span class="bi bi-cart-fill-nav-menu" aria-hidden="true"></span> 
-                Winkelwagen
-                @if (cartCount > 0)
-                {
-                    <span class="badge bg-danger ms-1">@cartCount</span>
-                }
+                <span class="bi bi-cart-fill-nav-menu" aria-hidden="true"></span> Winkelwagen
             </NavLink>
         </div>
 
@@ -43,23 +37,6 @@
 </div>
 
 @code {
-    private int cartCount = 0;
-
-    protected override void OnInitialized()
-    {
-        UpdateCartCount();
-        CartService.OnCartUpdated += UpdateCartCount;
-    }
-
-    private void UpdateCartCount()
-    {
-        cartCount = CartService.GetItemCount();
-        StateHasChanged();
-    }
-
-    public void Dispose()
-    {
-        CartService.OnCartUpdated -= UpdateCartCount;
-    }
+    // Navigatie menu voor Blazing Pizza applicatie
 }
 

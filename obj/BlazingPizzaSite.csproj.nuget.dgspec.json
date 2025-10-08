@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\xampp\\htdocs\\blazor\\BlazingPizzaSite\\pizzaplace-blazor\\BlazingPizzaSite.csproj": {}
+    "C:\\laragon\\www\\blazor\\BlazingPizzaSite\\pizzaplace-blazor\\BlazingPizzaSite.csproj": {}
   },
   "projects": {
-    "C:\\xampp\\htdocs\\blazor\\BlazingPizzaSite\\pizzaplace-blazor\\BlazingPizzaSite.csproj": {
+    "C:\\laragon\\www\\blazor\\BlazingPizzaSite\\pizzaplace-blazor\\BlazingPizzaSite.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\xampp\\htdocs\\blazor\\BlazingPizzaSite\\pizzaplace-blazor\\BlazingPizzaSite.csproj",
+        "projectUniqueName": "C:\\laragon\\www\\blazor\\BlazingPizzaSite\\pizzaplace-blazor\\BlazingPizzaSite.csproj",
         "projectName": "BlazingPizzaSite",
-        "projectPath": "C:\\xampp\\htdocs\\blazor\\BlazingPizzaSite\\pizzaplace-blazor\\BlazingPizzaSite.csproj",
+        "projectPath": "C:\\laragon\\www\\blazor\\BlazingPizzaSite\\pizzaplace-blazor\\BlazingPizzaSite.csproj",
         "packagesPath": "C:\\Users\\youss\\.nuget\\packages\\",
-        "outputPath": "C:\\xampp\\htdocs\\blazor\\BlazingPizzaSite\\pizzaplace-blazor\\obj\\",
+        "outputPath": "C:\\laragon\\www\\blazor\\BlazingPizzaSite\\pizzaplace-blazor\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -49,6 +49,20 @@
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.Sqlite": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "System.Net.Http.Json": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",

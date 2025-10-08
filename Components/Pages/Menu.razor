@@ -1,0 +1,143 @@
+@page "/menu"
+@inject HttpClient HttpClient
+@inject NavigationManager NavigationManager
+@using BlazingPizzaSite.Services
+@inject ICartService CartService
+
+<PageTitle>Pizza Menu - Blazing Pizza</PageTitle>
+
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-4 text-center mb-4">🍕 Pizza Menu</h1>
+            <p class="text-center text-muted mb-4">Onze heerlijke pizza specials</p>
+        </div>
+    </div>
+
+    @if (specials == null)
+    {
+        <div class="text-center">
+            <div class="spinner-border text-danger" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Menu laden...</p>
+        </div>
+    }
+    else if (!specials.Any())
+    {
+        <div class="text-center">
+            <div class="alert alert-info">
+                <h4>Geen pizza's beschikbaar</h4>
+                <p>Probeer het later opnieuw.</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var special in specials)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm pizza-card">
+                        <img src="@special.ImageUrl" class="card-img-top" alt="@special.Name" style="height: 250px; object-fit: cover;" />
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">@special.Name</h5>
+                            <p class="card-text flex-grow-1">@special.Description</p>
+                            <div class="d-flex justify-content-between align-items-center mt-auto">
+                                <span class="h5 text-danger mb-0">$@special.BasePrice.ToString("F2")</span>
+                                <button class="btn btn-danger" @onclick="() => AddToCart(special)">
+                                    <i class="fas fa-cart-plus"></i> Bestellen
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<!-- Toast notification -->
+@if (showToast)
+{
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div class="toast show" role="alert">
+            <div class="toast-header bg-success text-white">
+                <i class="fas fa-check-circle me-2"></i>
+                <strong class="me-auto">Toegevoegd!</strong>
+                <button type="button" class="btn-close btn-close-white" @onclick="HideToast"></button>
+            </div>
+            <div class="toast-body">
+                @toastMessage
+            </div>
+        </div>
+    </div>
+}
+
+<style>
+    .pizza-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .pizza-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .btn-danger {
+        background: #ff6b6b;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-danger:hover {
+        background: #ff5252;
+        transform: translateY(-2px);
+    }
+
+    .toast {
+        min-width: 250px;
+    }
+</style>
+
+@code {
+    private List<PizzaSpecial>? specials;
+    private bool showToast = false;
+    private string toastMessage = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        specials = await HttpClient.GetFromJsonAsync<List<PizzaSpecial>>(NavigationManager.BaseUri + "specials");
+    }
+
+    private async Task AddToCart(PizzaSpecial special)
+    {
+        // Convert PizzaSpecial to Pizza for cart
+        var pizza = new BlazingPizzaSite.Models.Pizza
+        {
+            Id = special.Id,
+            Name = special.Name ?? "Unknown Pizza",
+            Description = special.Description ?? "",
+            Price = special.BasePrice,
+            ImageUrl = special.ImageUrl ?? "",
+            Toppings = new List<string>(),
+            IsVegetarian = false,
+            IsSpicy = false
+        };
+
+        CartService.AddToCart(pizza);
+        toastMessage = $"{special.Name} is toegevoegd aan je winkelwagen!";
+        showToast = true;
+        StateHasChanged();
+
+        // Hide toast after 3 seconds
+        await Task.Delay(3000);
+        showToast = false;
+        StateHasChanged();
+    }
+
+    private void HideToast()
+    {
+        showToast = false;
+    }
+}

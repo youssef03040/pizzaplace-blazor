@@ -1,0 +1,63 @@
+@page "/"
+@inject HttpClient HttpClient
+@inject NavigationManager NavigationManager
+
+<PageTitle>Blazing Pizza</PageTitle>
+
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="display-1 mb-4">🍕 Blazing Pizza</h1>
+        <p class="lead mb-4">Welcome to the best pizza place in town!</p>
+    </div>
+</div>
+
+<div class="container my-5">
+    <h2 class="text-center mb-4">Our Pizza Specials</h2>
+    
+    @if (specials == null)
+    {
+        <p><em>Loading specials...</em></p>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var special in specials)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="@special.ImageUrl" class="card-img-top" alt="@special.Name" style="height: 200px; object-fit: cover;" />
+                        <div class="card-body">
+                            <h5 class="card-title">@special.Name</h5>
+                            <p class="card-text">@special.Description</p>
+                            <p class="card-text"><strong>Price: $@special.BasePrice.ToString("F2")</strong></p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+        color: white;
+        padding: 60px 0;
+        text-align: center;
+    }
+
+    .hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+</style>
+
+@code {
+    private List<PizzaSpecial>? specials;
+
+    protected override async Task OnInitializedAsync()
+    {
+        specials = await HttpClient.GetFromJsonAsync<List<PizzaSpecial>>(NavigationManager.BaseUri + "specials");
+    }
+}
