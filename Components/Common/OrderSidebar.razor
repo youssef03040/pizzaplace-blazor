@@ -1,0 +1,64 @@
+@using BlazingPizzaSite.Services
+@using BlazingPizzaSite.Models
+@inject ICartService CartService
+
+<div class="order-sidebar p-3 bg-light border-start">
+    <h5>Je Bestelling (@cart.TotalItems)</h5>
+
+    @if (!cart.Items.Any())
+    {
+        <div class="text-muted small mt-3">Je winkelwagen is leeg.</div>
+    }
+    else
+    {
+        <ul class="list-unstyled">
+            @foreach (var item in cart.Items)
+            {
+                <li class="d-flex align-items-center justify-content-between py-2 border-bottom">
+                    <div>
+                        <strong>@item.Pizza.Name</strong>
+                        <div class="small text-muted">x@item.Quantity</div>
+                    </div>
+                    <div class="text-end">
+                        <div class="text-danger">€@item.TotalPrice.ToString("F2")</div>
+                        <button class="btn btn-sm btn-link text-danger" @onclick="() => Remove(item.Pizza.Id)">Verwijderen</button>
+                    </div>
+                </li>
+            }
+        </ul>
+
+        <div class="mt-3">
+            <div class="d-flex justify-content-between">
+                <div>Totaal</div>
+                <div class="fw-bold">€@cart.TotalAmount.ToString("F2")</div>
+            </div>
+            <a class="btn btn-danger btn-sm w-100 mt-2" href="/cart">Bekijk Winkelwagen</a>
+        </div>
+    }
+</div>
+
+@code {
+    private ShoppingCart cart = new();
+
+    protected override void OnInitialized()
+    {
+        cart = CartService.GetCart();
+        CartService.OnCartUpdated += Refresh;
+    }
+
+    private void Refresh()
+    {
+        cart = CartService.GetCart();
+        StateHasChanged();
+    }
+
+    private void Remove(int pizzaId)
+    {
+        CartService.RemoveFromCart(pizzaId);
+    }
+
+    public void Dispose()
+    {
+        CartService.OnCartUpdated -= Refresh;
+    }
+}

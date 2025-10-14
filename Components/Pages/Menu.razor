@@ -45,7 +45,7 @@
                             <p class="card-text flex-grow-1">@special.Description</p>
                             <div class="d-flex justify-content-between align-items-center mt-auto">
                                 <span class="h5 text-danger mb-0">$@special.BasePrice.ToString("F2")</span>
-                                <button class="btn btn-danger" @onclick="() => AddToCart(special)">
+                                <button class="btn btn-danger" @onclick="() => OpenDialog(special)">
                                     <i class="fas fa-cart-plus"></i> Bestellen
                                 </button>
                             </div>
@@ -104,6 +104,8 @@
     private List<PizzaSpecial>? specials;
     private bool showToast = false;
     private string toastMessage = string.Empty;
+    private bool showDialog = false;
+    private BlazingPizzaSite.Models.Pizza? selectedPizza;
 
     protected override async Task OnInitializedAsync()
     {
@@ -140,4 +142,25 @@
     {
         showToast = false;
     }
+
+    private void OpenDialog(PizzaSpecial special)
+    {
+        selectedPizza = new BlazingPizzaSite.Models.Pizza
+        {
+            Id = special.Id,
+            Name = special.Name ?? "Unknown Pizza",
+            Description = special.Description ?? string.Empty,
+            Price = special.BasePrice,
+            ImageUrl = special.ImageUrl ?? string.Empty,
+            Toppings = new List<string>(),
+            Size = BlazingPizzaSite.Models.PizzaSize.Medium,
+            IsSpicy = false,
+            IsVegetarian = false
+        };
+
+        showDialog = true;
+    }
+
 }
+
+<PizzaDialog Pizza="selectedPizza" @bind-Visible="showDialog" />

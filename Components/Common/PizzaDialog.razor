@@ -1,0 +1,88 @@
+@using BlazingPizzaSite.Models
+@using BlazingPizzaSite.Services
+@inject ICartService CartService
+
+@if (Visible)
+{
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Configureer @Pizza?.Name</h5>
+                    <button type="button" class="btn-close" @onclick="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Aantal: @Quantity</label>
+                        <input type="range" min="1" max="10" class="form-range" @bind="Quantity" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Grootte: @Pizza?.Size</label>
+                        <select class="form-select" @bind="SelectedSize">
+                            @foreach (var s in Enum.GetValues<PizzaSize>())
+                            {
+                                <option value="@s">@s</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-2 small text-muted">Prijs per stuk: €@Pizza?.Price.ToString("F2")</div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" @onclick="Close">Annuleren</button>
+                    <button class="btn btn-danger" @onclick="Confirm">Toevoegen aan winkelwagen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public Pizza? Pizza { get; set; }
+
+    [Parameter]
+    public bool Visible { get; set; }
+
+    [Parameter]
+    public EventCallback<bool> VisibleChanged { get; set; }
+
+    private int Quantity { get; set; } = 1;
+    private PizzaSize SelectedSize { get; set; } = PizzaSize.Medium;
+
+    protected override void OnParametersSet()
+    {
+        if (Pizza != null)
+        {
+            SelectedSize = Pizza.Size;
+            Quantity = 1;
+        }
+    }
+
+    private async Task Confirm()
+    {
+        if (Pizza is null) return;
+
+        var pizzaToAdd = new Pizza
+        {
+            Id = Pizza.Id,
+            Name = Pizza.Name,
+            Description = Pizza.Description,
+            ImageUrl = Pizza.ImageUrl,
+            Price = Pizza.Price, // In a real app price might change with size
+            Toppings = Pizza.Toppings,
+            Size = SelectedSize,
+            IsSpicy = Pizza.IsSpicy,
+            IsVegetarian = Pizza.IsVegetarian
+        };
+
+        CartService.AddToCart(pizzaToAdd, Quantity);
+        await VisibleChanged.InvokeAsync(false);
+    }
+
+    private async Task Close()
+    {
+        await VisibleChanged.InvokeAsync(false);
+    }
+}
