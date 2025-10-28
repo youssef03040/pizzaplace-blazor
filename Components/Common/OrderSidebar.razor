@@ -18,10 +18,15 @@
                     <div>
                         <strong>@item.Pizza.Name</strong>
                         <div class="small text-muted">x@item.Quantity</div>
+                        <div class="mt-1 small text-muted">€@item.Pizza.Price.ToString("F2") p/st</div>
                     </div>
                     <div class="text-end">
                         <div class="text-danger">€@item.TotalPrice.ToString("F2")</div>
-                        <button class="btn btn-sm btn-link text-danger" @onclick="() => Remove(item.Pizza.Id)">Verwijderen</button>
+                        <div class="d-flex justify-content-end align-items-center mt-1">
+                            <button class="btn btn-outline-secondary btn-sm me-1" @onclick="() => Decrease(item.Pizza.Id)">-</button>
+                            <button class="btn btn-outline-secondary btn-sm me-2" @onclick="() => Increase(item.Pizza.Id)">+</button>
+                            <button class="btn btn-sm btn-link text-danger" @onclick="() => Remove(item.Pizza.Id)">Verwijderen</button>
+                        </div>
                     </div>
                 </li>
             }
@@ -55,6 +60,25 @@
     private void Remove(int pizzaId)
     {
         CartService.RemoveFromCart(pizzaId);
+    }
+
+    private void Increase(int pizzaId)
+    {
+        var it = cart.Items.FirstOrDefault(i => i.Pizza.Id == pizzaId);
+        if (it != null)
+        {
+            CartService.UpdateQuantity(pizzaId, it.Quantity + 1);
+        }
+    }
+
+    private void Decrease(int pizzaId)
+    {
+        var it = cart.Items.FirstOrDefault(i => i.Pizza.Id == pizzaId);
+        if (it != null)
+        {
+            var newQ = it.Quantity - 1;
+            CartService.UpdateQuantity(pizzaId, newQ);
+        }
     }
 
     public void Dispose()

@@ -22,11 +22,15 @@
             </NavLink>
         </div>
 
+        @inject BlazingPizzaSite.Services.ICartService CartService
+
         <div class="nav-item px-3">
-            <NavLink class="nav-link" href="cart">
-                <span class="bi bi-cart-fill-nav-menu" aria-hidden="true"></span> Winkelwagen
-            </NavLink>
-        </div>
+                    <NavLink class="nav-link d-flex align-items-center" href="cart">
+                        <span class="bi bi-cart-fill-nav-menu me-2" aria-hidden="true"></span>
+                        <span>Winkelwagen</span>
+                        <span class="badge bg-danger ms-2">@itemCount</span>
+                    </NavLink>
+                </div>
 
         <div class="nav-item px-3">
             <NavLink class="nav-link" href="about">
@@ -37,6 +41,23 @@
 </div>
 
 @code {
-    // Navigatie menu voor Blazing Pizza applicatie
+    private int itemCount = 0;
+
+    protected override void OnInitialized()
+    {
+        itemCount = CartService.GetItemCount();
+        CartService.OnCartUpdated += OnCartUpdated;
+    }
+
+    private void OnCartUpdated()
+    {
+        itemCount = CartService.GetItemCount();
+        InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        CartService.OnCartUpdated -= OnCartUpdated;
+    }
 }
 
